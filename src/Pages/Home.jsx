@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Hotel,
+  Building2,
   HardHat,
   Sprout,
   CarFront,
@@ -16,35 +17,42 @@ import {
 const services = [
   {
     icon: Hotel,
-    title: "Hospitality Consultation",
+    title: "Hospitality Consultancy",
     description:
-      "Professional hospitality guidance and consultation designed to support service excellence and business growth.",
+      "Professional hospitality consultancy designed to support service excellence, improve business operations and enhance guest experiences.",
     image:
       "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
+    link: "/services/hospitality-consultancy",
   },
   {
-    icon: HardHat,
-    title: "Construction",
+    icon: Building2,
+    title: "General Contracts",
     description:
-      "Construction solutions focused on quality, careful planning and dependable project delivery.",
+      "General contracting services covering construction and agriculture, with a focus on quality execution and dependable project delivery.",
     image:
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    icon: Sprout,
-    title: "Agriculture",
-    description:
-      "Agricultural services and opportunities that support productivity and sustainable development.",
-    image:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
+    link: "/services/general-contracts",
+    subServices: [
+      {
+        icon: HardHat,
+        title: "Construction",
+        link: "/services/general-contracts/construction",
+      },
+      {
+        icon: Sprout,
+        title: "Agriculture",
+        link: "/services/general-contracts/agriculture",
+      },
+    ],
   },
   {
     icon: CarFront,
     title: "Car Sales",
     description:
-      "Vehicle sales services designed to help customers find suitable vehicles for their needs.",
+      "Vehicle sales services designed to help individuals and businesses find suitable automobiles for their needs.",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85",
+    link: "/services/car-sales",
   },
   {
     icon: KeyRound,
@@ -53,6 +61,7 @@ const services = [
       "Convenient vehicle rental services for personal, business and travel requirements.",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",
+    link: "/services/car-rentals",
   },
 ];
 
@@ -75,7 +84,7 @@ const Home = () => {
         </div>
 
         <div className="max-w-7xl mx-auto px-5 lg:px-8 relative">
-          <div className="min-h-[540px] lg:min-h-[620px] flex items-center py-20">
+          <div className="min-h-135 lg:min-h-155 flex items-center py-20">
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-3 text-blue-100 text-xs sm:text-sm font-semibold tracking-widest uppercase">
                 <span className="w-8 h-px bg-[#D6A84F]" />
@@ -90,10 +99,10 @@ const Home = () => {
               </h1>
 
               <p className="text-blue-100 text-base sm:text-lg leading-8 mt-7 max-w-2xl">
-                From hospitality consultation and construction to
-                agriculture and automobile services, we are committed
-                to providing dependable solutions through
-                professionalism, quality and excellence.
+                From hospitality consultancy and general contracts
+                to automobile services, we are committed to providing
+                dependable solutions through professionalism,
+                quality and excellence.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mt-10">
@@ -133,10 +142,11 @@ const Home = () => {
               </h2>
 
               <p className="text-gray-600 leading-8 mt-6">
-                DE KEVRA GLOBAL NIGERIA is involved in hospitality
-                consultation, construction, agriculture, car sales
-                and car rentals. We bring these service areas together
-                with a commitment to professionalism and quality.
+                DE KEVRA GLOBAL NIGERIA LIMITED operates across
+                hospitality consultancy, general contracts and
+                automobile services. Our general contracts cover
+                construction and agriculture, while our automobile
+                services include car sales and rentals.
               </p>
 
               <p className="text-gray-600 leading-8 mt-4">
@@ -203,7 +213,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* SERVICES SECTION WITH IMAGES */}
+      {/* SERVICES SECTION */}
       <section className="bg-white py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -218,8 +228,9 @@ const Home = () => {
               </h2>
 
               <p className="text-gray-600 leading-7 mt-4">
-                Explore our range of services across hospitality,
-                construction, agriculture and automobile solutions.
+                Explore our four main service categories, including
+                hospitality consultancy, general contracts and
+                automobile solutions.
               </p>
             </div>
 
@@ -249,7 +260,7 @@ const Home = () => {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#003B70]/60 to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-[#003B70]/60 to-transparent" />
 
                     <div className="absolute bottom-4 left-5 w-12 h-12 bg-white rounded-lg flex items-center justify-center text-[#003B70] shadow-sm">
                       <Icon size={25} />
@@ -265,8 +276,33 @@ const Home = () => {
                       {service.description}
                     </p>
 
+                    {service.subServices && (
+                      <div className="mt-5 space-y-2">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                          Includes
+                        </p>
+
+                        <div className="flex flex-wrap gap-2">
+                          {service.subServices.map((subService) => {
+                            const SubIcon = subService.icon;
+
+                            return (
+                              <Link
+                                key={subService.title}
+                                to={subService.link}
+                                className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[#EAF3FC] text-[#003B70] text-xs font-medium hover:bg-[#DCEBFA] transition-colors"
+                              >
+                                <SubIcon size={15} />
+                                {subService.title}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
                     <Link
-                      to="/services"
+                      to={service.link}
                       className="inline-flex items-center gap-2 text-[#003B70] font-semibold text-sm mt-7 hover:gap-3 transition-all"
                     >
                       Learn More
@@ -359,18 +395,19 @@ const Home = () => {
             </h2>
 
             <p className="text-gray-600 mt-4 leading-7">
-              Our business covers five key service areas, each guided
-              by our commitment to professional service and quality.
+              Our business is built around four main service
+              categories, with construction and agriculture
+              operating under general contracts.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {services.map((service) => {
               const Icon = service.icon;
 
               return (
                 <Link
-                  to="/services"
+                  to={service.link}
                   key={service.title}
                   className="group bg-white border border-white rounded-xl p-6 hover:border-[#0072CE]/40 hover:shadow-md transition-all"
                 >
@@ -382,6 +419,12 @@ const Home = () => {
                   <h3 className="font-bold text-[#003B70] mt-5 leading-snug">
                     {service.title}
                   </h3>
+
+                  {service.subServices && (
+                    <p className="text-xs text-gray-500 mt-2">
+                      Construction & Agriculture
+                    </p>
+                  )}
 
                   <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#0072CE] mt-5">
                     Explore
@@ -420,10 +463,9 @@ const Home = () => {
               </h2>
 
               <p className="text-blue-100 leading-8 mt-5 max-w-xl mx-auto">
-                Whether you need hospitality consultation,
-                construction services, agricultural solutions
-                or automobile services, we would be glad to
-                hear from you.
+                Whether you need hospitality consultancy,
+                general contracting or automobile services,
+                we would be glad to hear from you.
               </p>
 
               <Link

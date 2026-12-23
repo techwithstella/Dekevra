@@ -2,8 +2,7 @@ import { useState } from "react";
 import {
   MapPin,
   Phone,
-  Mail,
-  Clock,
+  MessageCircle,
   Send,
   ArrowUpRight,
 } from "lucide-react";
@@ -20,10 +19,12 @@ const Contact = () => {
   });
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -32,19 +33,17 @@ const Contact = () => {
     const message = `
 Hello DE KEVRA GLOBAL NIGERIA LIMITED,
 
-My name is ${formData.name}.
+My name is ${formData.name.trim()}.
 
-Email: ${formData.email}
-Phone: ${formData.phone}
-Subject: ${formData.subject}
+Email: ${formData.email.trim()}
+Phone: ${formData.phone.trim()}
+Subject: ${formData.subject.trim()}
 
 Enquiry:
-${formData.message}
-    `;
+${formData.message.trim()}
+    `.trim();
 
-    const whatsappNumber = "2348022927470";
-
-    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    const whatsappLink = `https://wa.me/2348022927470?text=${encodeURIComponent(
       message
     )}`;
 
@@ -64,15 +63,10 @@ ${formData.message}
       link: "tel:+2348067307975",
     },
     {
-      icon: Mail,
+      icon: MessageCircle,
       title: "WhatsApp Enquiries",
       detail: "0802 292 7470",
       link: "https://wa.me/2348022927470",
-    },
-    {
-      icon: Clock,
-      title: "Working Hours",
-      detail: "Monday - Friday",
     },
   ];
 
@@ -85,12 +79,10 @@ ${formData.message}
 
       <section className="bg-[#EAF3FC] py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-5 lg:px-8">
-
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
 
             {/* Contact Information */}
             <div className="lg:col-span-2">
-
               <span className="text-[#0072CE] text-sm font-semibold uppercase tracking-wider">
                 Get In Touch
               </span>
@@ -124,7 +116,9 @@ ${formData.message}
                           <a
                             href={item.link}
                             target={
-                              item.link.startsWith("https") ? "_blank" : undefined
+                              item.link.startsWith("https")
+                                ? "_blank"
+                                : undefined
                             }
                             rel={
                               item.link.startsWith("https")
@@ -152,7 +146,7 @@ ${formData.message}
                   Connect With Us
                 </h3>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-4">
                   <a
                     href="https://www.instagram.com/kevraglobal/"
                     target="_blank"
@@ -181,7 +175,6 @@ ${formData.message}
                   </a>
                 </div>
               </div>
-
             </div>
 
             {/* Contact Form */}
@@ -205,63 +198,84 @@ ${formData.message}
 
                 <form onSubmit={handleSubmit} className="space-y-5">
 
+                  {/* Name and Email */}
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label
+                        htmlFor="name"
+                        className="block text-sm font-medium text-gray-700 mb-2"
+                      >
                         Full Name
                       </label>
 
                       <input
+                        id="name"
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
                         required
+                        autoComplete="name"
                         placeholder="Enter your full name"
                         className="w-full border border-gray-200 rounded-md px-4 py-3 text-sm outline-none focus:border-[#0072CE] focus:ring-1 focus:ring-[#0072CE]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label
+                        htmlFor="email"
+                        className="block text-sm font-medium text-gray-700 mb-2"
+                      >
                         Email Address
                       </label>
 
                       <input
+                        id="email"
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
                         required
+                        autoComplete="email"
                         placeholder="Enter your email"
                         className="w-full border border-gray-200 rounded-md px-4 py-3 text-sm outline-none focus:border-[#0072CE] focus:ring-1 focus:ring-[#0072CE]"
                       />
                     </div>
                   </div>
 
+                  {/* Phone and Subject */}
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label
+                        htmlFor="phone"
+                        className="block text-sm font-medium text-gray-700 mb-2"
+                      >
                         Phone Number
                       </label>
 
                       <input
+                        id="phone"
                         type="tel"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
                         required
+                        autoComplete="tel"
                         placeholder="Enter your phone number"
                         className="w-full border border-gray-200 rounded-md px-4 py-3 text-sm outline-none focus:border-[#0072CE] focus:ring-1 focus:ring-[#0072CE]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label
+                        htmlFor="subject"
+                        className="block text-sm font-medium text-gray-700 mb-2"
+                      >
                         Subject
                       </label>
 
                       <input
+                        id="subject"
                         type="text"
                         name="subject"
                         value={formData.subject}
@@ -273,22 +287,28 @@ ${formData.message}
                     </div>
                   </div>
 
+                  {/* Message */}
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label
+                      htmlFor="message"
+                      className="block text-sm font-medium text-gray-700 mb-2"
+                    >
                       Your Message
                     </label>
 
                     <textarea
+                      id="message"
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
                       required
-                      rows="5"
+                      rows={5}
                       placeholder="Tell us how we can help..."
                       className="w-full border border-gray-200 rounded-md px-4 py-3 text-sm outline-none resize-none focus:border-[#0072CE] focus:ring-1 focus:ring-[#0072CE]"
                     />
                   </div>
 
+                  {/* Submit Button */}
                   <button
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 bg-[#003B70] text-white px-7 py-3.5 rounded-md font-semibold text-sm hover:bg-[#0072CE] transition-colors"

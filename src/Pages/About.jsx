@@ -3,214 +3,299 @@ import {
   Target,
   Eye,
   Award,
-  ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
+  Hotel,
+  Building2,
+  CarFront,
+  KeyRound,
+  HardHat,
+  Sprout,
 } from "lucide-react";
 
 import PageHeader from "../Components/PageHeader";
+
+const values = [
+  "Integrity",
+  "Professionalism",
+  "Quality",
+  "Customer Satisfaction",
+];
+
+const services = [
+  {
+    title: "Hospitality Consultancy",
+    icon: Hotel,
+  },
+  {
+    title: "General Contracts",
+    icon: Building2,
+    subServices: ["Construction", "Agriculture"],
+  },
+  {
+    title: "Car Sales",
+    icon: CarFront,
+  },
+  {
+    title: "Car Rentals",
+    icon: KeyRound,
+  },
+];
 
 const About = () => {
   return (
     <>
       <PageHeader
         title="About Our Company"
-        description="Get to know our company, our values, and the commitment that drives everything we do."
+        description="Discover who we are, what we stand for and the values that guide our business."
       />
 
-      {/* Introduction */}
-      <section className="py-20 lg:py-24">
+      {/* Company Introduction */}
+      <section className="bg-white py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-5 lg:px-8">
-
-          <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <span className="text-brand-700 text-sm font-semibold tracking-wider uppercase">
+              <span className="text-[#0072CE] text-sm font-semibold tracking-wider uppercase">
                 Who We Are
               </span>
 
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-brand-900 mt-4 leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#003B70] mt-3 leading-tight">
                 Building Trust Through Quality and Excellence
               </h2>
 
-              <p className="text-gray-600 leading-8 mt-6">
-                Stella Business is committed to delivering reliable
-                solutions, building meaningful relationships, and
-                creating lasting value through professionalism and
-                dedication.
+              <p className="text-gray-600 leading-7 mt-5">
+                DE KEVRA GLOBAL NIGERIA LIMITED is a diversified
+                business committed to providing professional services
+                across hospitality consultancy, general contracts and
+                automobile services.
               </p>
 
-              <p className="text-gray-600 leading-8 mt-4">
-                We believe that every successful business relationship
-                begins with trust, clear communication, and a strong
-                commitment to delivering quality results.
+              <p className="text-gray-600 leading-7 mt-4">
+                Through our different areas of business, we aim to
+                understand client needs, deliver dependable solutions
+                and build lasting business relationships founded on
+                professionalism, integrity and quality.
               </p>
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 mt-8 text-brand-900 font-semibold text-sm hover:gap-4 transition-all"
+                className="inline-flex items-center gap-2 mt-6 text-[#003B70] font-semibold text-sm hover:text-[#0072CE] transition-colors"
               >
                 Work With Us
-                <ArrowRight size={17} />
+                <ArrowUpRight size={17} />
               </Link>
             </div>
 
-            <div className="bg-brand-50 rounded-2xl min-h-[350px] lg:min-h-[430px] flex items-center justify-center p-10">
-
+            <div className="bg-[#EAF3FC] rounded-2xl min-h-80 sm:min-h-90 flex items-center justify-center p-8 sm:p-12">
               <div className="text-center max-w-sm">
-
-                <div className="w-20 h-20 bg-brand-900 rounded-2xl mx-auto flex items-center justify-center text-white">
-                  <Award size={38} />
+                <div className="w-16 h-16 bg-[#003B70] rounded-xl mx-auto flex items-center justify-center text-white">
+                  <Award size={32} />
                 </div>
 
-                <h3 className="text-2xl font-bold text-brand-900 mt-7">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#003B70] mt-6">
                   Excellence in Every Detail
                 </h3>
 
-                <p className="text-gray-600 leading-7 mt-4">
-                  We approach every opportunity with professionalism,
-                  responsibility, and a commitment to quality.
+                <p className="text-gray-600 leading-7 mt-3">
+                  We approach every business opportunity with
+                  professionalism, responsibility and a commitment
+                  to quality service delivery.
                 </p>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
       </section>
 
       {/* Mission and Vision */}
-      <section className="bg-gray-50 py-20">
-
+      <section className="bg-[#EAF3FC] py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-5 lg:px-8">
-
-          <div className="text-center max-w-2xl mx-auto mb-14">
-
-            <span className="text-brand-700 text-sm font-semibold uppercase tracking-wider">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-[#0072CE] text-sm font-semibold uppercase tracking-wider">
               Our Foundation
             </span>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-brand-900 mt-3">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#003B70] mt-3">
               What Guides Us
             </h2>
 
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-
-            <div className="bg-white p-9 sm:p-11 rounded-xl border border-gray-100">
-
-              <div className="w-14 h-14 bg-brand-50 rounded-xl flex items-center justify-center text-brand-900">
-                <Target size={27} />
-              </div>
-
-              <h3 className="text-xl font-bold text-brand-900 mt-7">
-                Our Mission
-              </h3>
-
-              <p className="text-gray-600 leading-8 mt-4">
-                To provide dependable solutions that meet client
-                expectations, promote growth, and create meaningful
-                value through quality service delivery.
-              </p>
-
-            </div>
-
-            <div className="bg-white p-9 sm:p-11 rounded-xl border border-gray-100">
-
-              <div className="w-14 h-14 bg-brand-50 rounded-xl flex items-center justify-center text-brand-900">
-                <Eye size={27} />
-              </div>
-
-              <h3 className="text-xl font-bold text-brand-900 mt-7">
-                Our Vision
-              </h3>
-
-              <p className="text-gray-600 leading-8 mt-4">
-                To become a trusted and recognised business known
-                for professionalism, innovation, integrity, and
-                consistent excellence.
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* Core Values */}
-      <section className="py-20">
-
-        <div className="max-w-7xl mx-auto px-5 lg:px-8">
-
-          <div className="max-w-2xl mb-12">
-
-            <span className="text-brand-700 text-sm font-semibold uppercase tracking-wider">
-              What We Stand For
-            </span>
-
-            <h2 className="text-3xl sm:text-4xl font-bold text-brand-900 mt-3">
-              Our Core Values
-            </h2>
-
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
-
-            {[
-              "Integrity",
-              "Professionalism",
-              "Quality",
-              "Customer Satisfaction",
-            ].map((value) => (
-
-              <div
-                key={value}
-                className="flex items-center gap-3 p-5 border border-gray-100 rounded-lg"
-              >
-                <CheckCircle2 className="text-brand-700 shrink-0" size={21} />
-
-                <span className="font-semibold text-brand-900">
-                  {value}
-                </span>
-
-              </div>
-
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* CTA */}
-      <section className="bg-brand-900 py-16">
-
-        <div className="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
-
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Let's Build Something Great Together
-            </h2>
-
-            <p className="text-blue-100 mt-3 leading-7">A
-              Get in touch with our team to discuss your next project.
+            <p className="text-gray-600 text-sm sm:text-base leading-7 mt-3">
+              Our mission and vision reflect the principles behind
+              our business and the direction we strive towards.
             </p>
           </div>
 
-          <Link
-            to="/contact"
-            className="bg-white text-brand-900 px-7 py-3.5 rounded-md font-semibold text-sm hover:bg-brand-50 transition shrink-0"
-          >
-            Contact Us
-          </Link>
+          <div className="grid md:grid-cols-2 gap-6">
+            <article className="bg-white p-7 sm:p-9 rounded-xl border border-[#DCEBFA]">
+              <div className="w-12 h-12 bg-[#EAF3FC] rounded-lg flex items-center justify-center text-[#003B70]">
+                <Target size={25} />
+              </div>
 
+              <h3 className="text-xl font-bold text-[#003B70] mt-5">
+                Our Mission
+              </h3>
+
+              <p className="text-gray-600 leading-7 mt-3">
+                To provide dependable business solutions that meet
+                client expectations, promote growth and create
+                meaningful value through professionalism and
+                quality service delivery.
+              </p>
+            </article>
+
+            <article className="bg-white p-7 sm:p-9 rounded-xl border border-[#DCEBFA]">
+              <div className="w-12 h-12 bg-[#EAF3FC] rounded-lg flex items-center justify-center text-[#003B70]">
+                <Eye size={25} />
+              </div>
+
+              <h3 className="text-xl font-bold text-[#003B70] mt-5">
+                Our Vision
+              </h3>
+
+              <p className="text-gray-600 leading-7 mt-3">
+                To become a trusted and recognised business known
+                for integrity, professionalism, innovation and
+                consistent excellence across our areas of operation.
+              </p>
+            </article>
+          </div>
         </div>
+      </section>
 
+      {/* Our Services */}
+      <section className="bg-white py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8">
+          <div className="max-w-2xl mb-9">
+            <span className="text-[#0072CE] text-sm font-semibold uppercase tracking-wider">
+              What We Do
+            </span>
+
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#003B70] mt-3">
+              Our Areas of Business
+            </h2>
+
+            <p className="text-gray-600 leading-7 mt-3">
+              Our business operates across four main service
+              categories, with Construction and Agriculture
+              under General Contracts.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {services.map((service) => {
+              const Icon = service.icon;
+
+              return (
+                <div
+                  key={service.title}
+                  className="border border-gray-100 rounded-xl p-6 hover:border-[#DCEBFA] hover:shadow-md transition-all"
+                >
+                  <div className="w-11 h-11 bg-[#EAF3FC] rounded-lg flex items-center justify-center text-[#003B70]">
+                    <Icon size={23} />
+                  </div>
+
+                  <h3 className="text-base font-bold text-[#003B70] mt-4">
+                    {service.title}
+                  </h3>
+
+                  {service.subServices && (
+                    <div className="mt-3 space-y-2">
+                      {service.subServices.map((item) => (
+                        <div
+                          key={item}
+                          className="flex items-center gap-2 text-sm text-gray-600"
+                        >
+                          {item === "Construction" ? (
+                            <HardHat size={15} className="text-[#0072CE]" />
+                          ) : (
+                            <Sprout size={15} className="text-[#0072CE]" />
+                          )}
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-2 mt-7 text-sm font-semibold text-[#003B70] hover:text-[#0072CE] transition-colors"
+          >
+            Explore All Services
+            <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </section>
+
+      {/* Core Values */}
+      <section className="bg-[#EAF3FC] py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8">
+          <div className="max-w-2xl mb-9">
+            <span className="text-[#0072CE] text-sm font-semibold uppercase tracking-wider">
+              What We Stand For
+            </span>
+
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#003B70] mt-3">
+              Our Core Values
+            </h2>
+
+            <p className="text-gray-600 leading-7 mt-3">
+              These values shape how we work, serve our clients
+              and build business relationships.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {values.map((value) => (
+              <div
+                key={value}
+                className="flex items-center gap-3 p-5 bg-white border border-[#DCEBFA] rounded-lg"
+              >
+                <CheckCircle2
+                  className="text-[#0072CE] shrink-0"
+                  size={21}
+                />
+
+                <span className="font-semibold text-[#003B70] text-sm">
+                  {value}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="bg-white py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8">
+          <div className="bg-[#003B70] rounded-2xl px-7 py-10 sm:px-12 sm:py-12 flex flex-col md:flex-row items-center justify-between gap-7">
+            <div className="max-w-xl">
+              <span className="text-[#D6A84F] text-sm font-semibold uppercase tracking-wider">
+                Let's Work Together
+              </span>
+
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mt-3">
+                Let's Build Something Great Together
+              </h2>
+
+              <p className="text-blue-100 mt-3 leading-7 text-sm sm:text-base">
+                Get in touch with our team to discuss your needs
+                and explore how we can work together.
+              </p>
+            </div>
+
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 bg-white text-[#003B70] px-7 py-3.5 rounded-md font-semibold text-sm hover:bg-[#EAF3FC] transition-colors shrink-0"
+            >
+              Contact Us
+              <ArrowUpRight size={17} />
+            </Link>
+          </div>
+        </div>
       </section>
     </>
   );
