@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  ChevronDown,
+} from "lucide-react";
 
 const serviceLinks = [
   {
@@ -48,37 +53,50 @@ const Navbar = () => {
     setMobileServicesOpen(false);
   };
 
-  return (
-    <header className="sticky top-0 z-50 bg-[#003B70] border-b border-white/10 shadow-sm">
-      <nav className="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" onClick={closeMenu} className="shrink-0">
-          <h1 className="font-display text-lg sm:text-2xl font-bold text-white tracking-wide">
-            DE KEVRA GLOBAL
-          </h1>
+  const navLinkStyle = ({ isActive }) =>
+    `relative flex items-center py-2 text-sm font-medium transition-colors duration-200
+    after:absolute after:left-0 after:right-0 after:-bottom-1
+    after:h-[2px] after:bg-[#D6A84F]
+    after:transition-transform after:duration-300
+    after:origin-center ${
+      isActive
+        ? "text-white after:scale-x-100"
+        : "text-blue-100 after:scale-x-0 hover:after:scale-x-100 hover:text-white"
+    }`;
 
-          <p className="text-[9px] sm:text-[10px] tracking-[2.5px] text-blue-200 mt-1">
-            NIGERIA LIMITED
-          </p>
+  return (
+    <header className="sticky top-0 z-50 w-full bg-transparent p-0">
+      <nav className="w-full min-h-21.5 bg-[#003B70] rounded-none shadow-lg flex items-center">
+
+        {/* Logo Section */}
+        <Link
+          to="/"
+          onClick={closeMenu}
+          aria-label="DE KEVRA GLOBAL NIGERIA LIMITED Home"
+          className="relative flex items-center justify-center self-stretch w-47.5 sm:w-61.25 lg:w-71.25 shrink-0 bg-white overflow-hidden"
+          style={{
+            clipPath: "polygon(0 0, 88% 0, 100% 100%, 0 100%)",
+            marginRight: "-25px",
+          }}
+        >
+          <img
+            src="/kevra-logo.png"
+            alt="DE KEVRA GLOBAL NIGERIA LIMITED"
+            className="w-27.5 h-20 sm:w-33.75 sm:h-20.5 object-contain scale-110"
+          />
+
+          <div className="absolute right-3.5 top-1/2 -translate-y-1/2 w-0.5 h-12 bg-[#D6A84F]" />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-8 xl:gap-10">
+        <div className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-10 px-4 xl:px-6">
+
           {navLinks.slice(0, 2).map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
               end={link.end}
-              className={({ isActive }) =>
-                `relative py-2 text-sm font-medium transition-colors duration-200
-                after:absolute after:left-0 after:-bottom-1 after:h-0.5
-                after:bg-[#D6A84F] after:transition-all after:duration-300
-                ${
-                  isActive
-                    ? "text-white after:w-full"
-                    : "text-blue-100 hover:text-white after:w-0 hover:after:w-full"
-                }`
-              }
+              className={navLinkStyle}
             >
               {link.name}
             </NavLink>
@@ -92,13 +110,14 @@ const Navbar = () => {
           >
             <button
               type="button"
-              onClick={() => setServicesOpen(!servicesOpen)}
+              onClick={() => setServicesOpen((prev) => !prev)}
               aria-expanded={servicesOpen}
-              className="flex items-center gap-1.5 py-2 text-sm font-medium text-blue-100 hover:text-white transition-colors"
+              className="flex items-center gap-2 py-2 text-sm font-medium text-blue-100 hover:text-white transition-colors"
             >
               Services
+
               <ChevronDown
-                size={15}
+                size={16}
                 className={`transition-transform duration-200 ${
                   servicesOpen ? "rotate-180" : ""
                 }`}
@@ -106,18 +125,18 @@ const Navbar = () => {
             </button>
 
             {servicesOpen && (
-              <div className="absolute left-0 top-full pt-3 w-64">
-                <div className="bg-white rounded-md shadow-xl border border-gray-100 py-2">
+              <div className="absolute left-0 top-full pt-4 w-64">
+                <div className="bg-white rounded-xl shadow-xl border border-gray-100 py-2 overflow-hidden">
                   {serviceLinks.map((service) => (
                     <NavLink
                       key={service.path}
                       to={service.path}
                       onClick={() => setServicesOpen(false)}
                       className={({ isActive }) =>
-                        `block px-5 py-3 text-sm transition-colors ${
+                        `block py-3 text-sm transition-colors ${
                           service.subItem
-                            ? "pl-9 text-gray-500"
-                            : "font-medium text-[#003B70]"
+                            ? "pl-9 pr-5 text-gray-500"
+                            : "px-5 font-semibold text-[#003B70]"
                         } ${
                           isActive
                             ? "bg-[#EAF3FC] text-[#0072CE]"
@@ -140,49 +159,41 @@ const Navbar = () => {
             <NavLink
               key={link.path}
               to={link.path}
-              className={({ isActive }) =>
-                `relative py-2 text-sm font-medium transition-colors duration-200
-                after:absolute after:left-0 after:-bottom-1 after:h-0.5
-                after:bg-[#D6A84F] after:transition-all after:duration-300
-                ${
-                  isActive
-                    ? "text-white after:w-full"
-                    : "text-blue-100 hover:text-white after:w-0 hover:after:w-full"
-                }`
-              }
+              className={navLinkStyle}
             >
               {link.name}
             </NavLink>
           ))}
         </div>
 
-        {/* Desktop CTA */}
-        <div className="hidden lg:block">
+        {/* Desktop Contact Button */}
+        <div className="hidden lg:flex items-center pr-5 xl:pr-8 pl-4 border-l border-[#D6A84F]/70 shrink-0">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-[#D6A84F] text-[#003B70] px-5 py-3 rounded-md text-sm font-semibold hover:bg-[#E5BE75] transition-colors duration-300"
+            className="inline-flex items-center justify-center gap-2 bg-linear-to-r from-[#D6A84F] to-[#F0C45F] text-[#003B70] px-6 py-3 rounded-full text-sm font-bold whitespace-nowrap shadow-sm hover:shadow-md hover:brightness-105 transition-all duration-300"
           >
             Get In Touch
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={17} />
           </Link>
         </div>
 
         {/* Mobile Menu Button */}
         <button
           type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="lg:hidden text-white p-2 rounded-md hover:bg-white/10 transition"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="lg:hidden ml-auto mr-5 p-2 text-white rounded-lg hover:bg-white/10 transition-colors"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={25} /> : <Menu size={25} />}
+          {menuOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
       </nav>
 
       {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="lg:hidden bg-[#003B70] border-t border-white/10 px-5 py-6">
-          <div className="flex flex-col gap-2">
+        <div className="lg:hidden w-full bg-[#003B70] border-t border-white/10 shadow-xl px-5 py-5">
+          <div className="flex flex-col gap-1">
+
             {navLinks.slice(0, 2).map((link) => (
               <NavLink
                 key={link.path}
@@ -190,7 +201,7 @@ const Navbar = () => {
                 end={link.end}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `flex items-center py-4 px-4 text-sm font-medium rounded-md transition-colors ${
+                  `flex items-center py-3.5 px-4 text-sm font-medium rounded-lg transition-colors ${
                     isActive
                       ? "bg-white/10 text-white border-l-2 border-[#D6A84F]"
                       : "text-blue-100 hover:bg-white/5 hover:text-white"
@@ -205,14 +216,17 @@ const Navbar = () => {
             <div>
               <button
                 type="button"
-                onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                onClick={() =>
+                  setMobileServicesOpen((prev) => !prev)
+                }
                 aria-expanded={mobileServicesOpen}
-                className="w-full flex items-center justify-between py-4 px-4 text-sm font-medium text-blue-100 hover:bg-white/5 hover:text-white rounded-md"
+                className="w-full flex items-center justify-between py-3.5 px-4 text-sm font-medium text-blue-100 hover:bg-white/5 hover:text-white rounded-lg"
               >
                 Services
+
                 <ChevronDown
                   size={17}
-                  className={`transition-transform ${
+                  className={`transition-transform duration-200 ${
                     mobileServicesOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -227,7 +241,9 @@ const Navbar = () => {
                       onClick={closeMenu}
                       className={({ isActive }) =>
                         `py-3 text-sm transition-colors ${
-                          service.subItem ? "pl-4 text-blue-200" : "font-medium text-white"
+                          service.subItem
+                            ? "pl-4 text-blue-200"
+                            : "font-medium text-white"
                         } ${
                           isActive
                             ? "text-[#D6A84F]"
@@ -251,7 +267,7 @@ const Navbar = () => {
                 to={link.path}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `flex items-center py-4 px-4 text-sm font-medium rounded-md transition-colors ${
+                  `flex items-center py-3.5 px-4 text-sm font-medium rounded-lg transition-colors ${
                     isActive
                       ? "bg-white/10 text-white border-l-2 border-[#D6A84F]"
                       : "text-blue-100 hover:bg-white/5 hover:text-white"
@@ -263,10 +279,11 @@ const Navbar = () => {
             ))}
           </div>
 
+          {/* Mobile Contact Button */}
           <Link
             to="/contact"
             onClick={closeMenu}
-            className="mt-6 flex items-center justify-center gap-2 bg-[#D6A84F] text-[#003B70] py-4 rounded-md text-sm font-semibold hover:bg-[#E5BE75] transition-colors"
+            className="mt-5 flex items-center justify-center gap-2 bg-linear-to-r from-[#D6A84F] to-[#F0C45F] text-[#003B70] py-3.5 rounded-full text-sm font-bold hover:brightness-105 transition-all"
           >
             Get In Touch
             <ArrowUpRight size={17} />
