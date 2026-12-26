@@ -11,6 +11,8 @@ import {
   KeyRound,
   HardHat,
   Sprout,
+  Mail,
+  BadgeCheck,
 } from "lucide-react";
 
 import PageHeader from "../Components/PageHeader";
@@ -103,6 +105,75 @@ const About = () => {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Company Information */}
+      <section className="bg-[#F8FAFC] py-12 sm:py-14 border-y border-gray-100">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8">
+          <div className="max-w-2xl mb-8">
+            <span className="text-[#0072CE] text-sm font-semibold uppercase tracking-wider">
+              Official Details
+            </span>
+
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#003B70] mt-3">
+              Company Information
+            </h2>
+
+            <p className="text-gray-600 leading-7 mt-3">
+              Official registration and contact information for
+              DE KEVRA GLOBAL NIGERIA LIMITED.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5">
+
+            {/* Registration Number */}
+            <div className="bg-white border border-[#DCEBFA] rounded-xl p-6 flex items-start gap-4">
+              <div className="w-12 h-12 shrink-0 bg-[#EAF3FC] rounded-lg flex items-center justify-center text-[#003B70]">
+                <BadgeCheck size={24} />
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500 font-medium">
+                  CAC Registration Number
+                </p>
+
+                <h3 className="text-lg font-bold text-[#003B70] mt-1">
+                  RC9928761
+                </h3>
+
+                <p className="text-xs text-gray-500 mt-1">
+                  Corporate Affairs Commission
+                </p>
+              </div>
+            </div>
+
+            {/* Official Email */}
+            <div className="bg-white border border-[#DCEBFA] rounded-xl p-6 flex items-start gap-4">
+              <div className="w-12 h-12 shrink-0 bg-[#EAF3FC] rounded-lg flex items-center justify-center text-[#003B70]">
+                <Mail size={23} />
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-sm text-gray-500 font-medium">
+                  Official Company Email
+                </p>
+
+                <a
+                  href="mailto:kevranigerialimited@gmail.com"
+                  className="text-sm sm:text-base font-bold text-[#003B70] mt-1 inline-block hover:text-[#0072CE] transition-colors break-all"
+                >
+                  kevranigerialimited@gmail.com
+                </a>
+
+                <p className="text-xs text-gray-500 mt-1">
+                  Contact our team for enquiries.
+                </p>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>

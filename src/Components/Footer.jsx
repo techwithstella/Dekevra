@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, ArrowUpRight } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  ArrowUpRight,
+  Mail,
+  Building2,
+} from "lucide-react";
 
 import {
   FaWhatsapp,
@@ -148,6 +154,7 @@ const Footer = () => {
 
             <div className="flex flex-col gap-5 text-sm text-blue-100">
 
+              {/* Address */}
               <p className="flex items-start gap-3">
                 <MapPin
                   size={18}
@@ -156,6 +163,7 @@ const Footer = () => {
                 <span>Nigeria</span>
               </p>
 
+              {/* Phone */}
               <a
                 href="tel:+2348067307975"
                 className="flex items-start gap-3 hover:text-[#D6A84F] transition-colors"
@@ -167,6 +175,7 @@ const Footer = () => {
                 <span>0806 730 7975</span>
               </a>
 
+              {/* WhatsApp */}
               <a
                 href="https://wa.me/2348022927470"
                 target="_blank"
@@ -179,6 +188,29 @@ const Footer = () => {
                 />
                 <span>0802 292 7470</span>
               </a>
+
+              {/* Email */}
+              <a
+                href="mailto:kevranigerialimited@gmail.com"
+                className="flex items-start gap-3 hover:text-[#D6A84F] transition-colors break-all"
+              >
+                <Mail
+                  size={18}
+                  className="shrink-0 mt-0.5 text-[#D6A84F]"
+                />
+                <span>kevranigerialimited@gmail.com</span>
+              </a>
+
+              {/* CAC Registration */}
+              <div className="flex items-start gap-3">
+                <Building2
+                  size={18}
+                  className="shrink-0 mt-0.5 text-[#D6A84F]"
+                />
+                <span>
+                  CAC Registration No: RC9928761
+                </span>
+              </div>
 
             </div>
           </div>

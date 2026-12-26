@@ -5,6 +5,8 @@ import {
   MessageCircle,
   Send,
   ArrowUpRight,
+  Mail,
+  Building2,
 } from "lucide-react";
 
 import PageHeader from "../Components/PageHeader";
@@ -68,6 +70,17 @@ ${formData.message.trim()}
       detail: "0802 292 7470",
       link: "https://wa.me/2348022927470",
     },
+    {
+      icon: Mail,
+      title: "Email Address",
+      detail: "kevranigerialimited@gmail.com",
+      link: "mailto:kevranigerialimited@gmail.com",
+    },
+    {
+      icon: Building2,
+      title: "CAC Registration Number",
+      detail: "RC9928761",
+    },
   ];
 
   return (
@@ -107,7 +120,7 @@ ${formData.message.trim()}
                         <Icon size={21} />
                       </div>
 
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="font-semibold text-[#003B70] text-sm">
                           {item.title}
                         </h3>
@@ -125,7 +138,7 @@ ${formData.message.trim()}
                                 ? "noopener noreferrer"
                                 : undefined
                             }
-                            className="text-sm text-gray-600 mt-1 inline-block hover:text-[#0072CE] transition-colors"
+                            className="text-sm text-gray-600 mt-1 inline-block hover:text-[#0072CE] transition-colors break-all"
                           >
                             {item.detail}
                           </a>
